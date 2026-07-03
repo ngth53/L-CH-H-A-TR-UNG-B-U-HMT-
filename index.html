@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theo dõi lịch hoá trị</title>
+  <style>
+    :root {
+      --bg: #f5f8fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #dbe4ee;
+      --primary: #0f766e;
+      --primary-2: #14b8a6;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --success: #15803d;
+      --pink: #db2777;
+      --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(20, 184, 166, 0.12), transparent 35%),
+        radial-gradient(circle at top right, rgba(219, 39, 119, 0.12), transparent 35%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      padding: 28px 24px 18px;
+      max-width: 1250px;
+      margin: auto;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f766e, #0e7490);
+      color: white;
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 38px);
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: rgba(255,255,255,0.88);
+      max-width: 780px;
+      line-height: 1.55;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 1250px;
+      margin: auto;
+      padding: 0 24px 40px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-body { padding: 20px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 650;
+      color: #374151;
+      margin: 0 0 7px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    textarea { min-height: 76px; resize: vertical; }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary-2);
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.16);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .form-row.single { grid-template-columns: 1fr; }
+
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #e5e7eb;
+      color: #111827;
+      transition: 0.18s ease;
+      font-size: 14px;
+    }
+
+    button:hover { transform: translateY(-1px); filter: brightness(0.98); }
+
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-pink { background: var(--pink); color: white; }
+    .btn-outline { background: white; border: 1px solid #cbd5e1; }
+    .btn-danger { background: #fee2e2; color: #991b1b; }
+    .btn-success { background: #dcfce7; color: #166534; }
+
+    .button-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(130px, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    @media (max-width: 760px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 650;
+      margin-bottom: 8px;
+    }
+
+    .stat strong {
+      font-size: 28px;
+      letter-spacing: -0.04em;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .toolbar input, .toolbar select {
+      width: auto;
+      min-width: 190px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+    }
+
+    th, td {
+      padding: 12px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+      font-size: 14px;
+    }
+
+    th {
+      color: #334155;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: #f8fafc;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    tr:hover td { background: #f8fafc; }
+
+    .status {
+      display: inline-flex;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-weight: 750;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .status.planned { background: #e0f2fe; color: #0369a1; }
+    .status.done { background: #dcfce7; color: #166534; }
+    .status.delayed { background: #fef3c7; color: #92400e; }
+    .status.cancelled { background: #fee2e2; color: #991b1b; }
+
+    .alert {
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .alert.info { background: #ecfeff; color: #155e75; border: 1px solid #a5f3fc; }
+    .alert.warn { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+    .alert.danger { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    .empty {
+      padding: 34px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    dialog {
+      border: 0;
+      border-radius: 20px;
+      width: min(720px, calc(100vw - 28px));
+      padding: 0;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+    }
+
+    dialog::backdrop { background: rgba(15, 23, 42, 0.44); }
+
+    .modal-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body { padding: 20px; }
+
+    .small { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .nowrap { white-space: nowrap; }
+    .muted { color: var(--muted); }
+
+    @media print {
+      body { background: white; }
+      header, .left-panel, .toolbar button, .no-print, dialog { display: none !important; }
+      main { padding: 0; max-width: none; }
+      .grid { display: block; }
+      .card, .stat { box-shadow: none; border-color: #aaa; }
+      .stats { grid-template-columns: repeat(4, 1fr); }
+      th { position: static; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <section class="hero">
+    <div>
+      <h1>Phần mềm theo dõi lịch hoá trị</h1>
+      <p>Quản lý lịch truyền, trạng thái chu kỳ, xét nghiệm trước truyền, ghi chú trì hoãn và xuất dữ liệu. Dữ liệu được lưu cục bộ trên trình duyệt của máy đang sử dụng.</p>
+    </div>
+    <div class="badge">🩺 Chemo Tracker Mini</div>
+  </section>
+</header>
+
+<main>
+  <section class="stats">
+    <div class="stat"><span>Tổng lịch</span><strong id="statTotal">0</strong></div>
+    <div class="stat"><span>Đến hạn hôm nay</span><strong id="statToday">0</strong></div>
+    <div class="stat"><span>Quá hạn chưa xong</span><strong id="statOverdue">0</strong></div>
+    <div class="stat"><span>Đã hoàn tất</span><strong id="statDone">0</strong></div>
+  </section>
+
+  <section class="grid">
+    <aside class="card left-panel">
+      <div class="card-head">
+        <h2>Thêm bệnh nhân / phác đồ</h2>
+      </div>
+      <div class="card-body">
+        <div class="alert info">
+          Nhập thông tin cơ bản, hệ thống sẽ tự sinh các chu kỳ theo khoảng cách ngày. Có thể chỉnh từng lịch sau khi tạo.
+        </div>
+
+        <form id="patientForm">
+          <div class="form-row">
+            <div>
+              <label>Mã bệnh nhân</label>
+              <input id="patientCode" required placeholder="VD: BN001" />
+            </div>
+            <div>
+              <label>Họ tên</label>
+              <input id="patientName" required placeholder="Nguyễn Văn A" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label>Năm sinh</label>
+              <input id="birthYear" type="number" min="1900" max="2100" placeholder="1970" />
+            </div>
+            <div>
+              <label>Chẩn đoán</label>
+              <input id="diagnosis" placeholder="VD: K vú, K đại tràng..." />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label>Phác đồ</label>
+              <input id="regimen" required placeholder="VD: AC-T, FOLFOX, TC..." />
+            </div>
+            <div>
+              <label>Bác sĩ phụ trách</label>
+              <input id="doctor" placeholder="Tên bác sĩ" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label>Ngày bắt đầu</label>
+              <input id="startDate" type="date" required />
+            </div>
+            <div>
+              <label>Số chu kỳ</label>
+              <input id="cycles" type="number" min="1" max="60" value="6" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label>Khoảng cách chu kỳ</label>
+              <select id="intervalDays">
+                <option value="7">Mỗi 7 ngày</option>
+                <option value="14">Mỗi 14 ngày</option>
+                <option value="21" selected>Mỗi 21 ngày</option>
+                <option value="28">Mỗi 28 ngày</option>
+              </select>
+            </div>
+            <div>
+              <label>Đơn vị/Khoa</label>
+              <input id="unit" placeholder="Khoa Ung bướu" />
+            </div>
+          </div>
+
+          <div class="form-row single">
+            <div>
+              <label>Ghi chú chung</label>
+              <textarea id="generalNote" placeholder="VD: cần xét nghiệm trước truyền, lưu ý thuốc hỗ trợ..."></textarea>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button type="submit" class="btn-primary">Tạo lịch</button>
+            <button type="button" class="btn-outline" id="resetForm">Làm mới</button>
+          </div>
+        </form>
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:22px 0;" />
+
+        <div class="button-row">
+          <button class="btn-pink" id="exportCsv">Xuất CSV</button>
+          <button class="btn-outline" id="exportJson">Sao lưu JSON</button>
+          <label class="btn-outline" style="display:inline-block;cursor:pointer;margin:0;">
+            Nhập JSON
+            <input type="file" id="importJson" accept="application/json" style="display:none;" />
+          </label>
+          <button class="btn-danger" id="clearAll">Xoá tất cả</button>
+        </div>
+
+        <p class="small" style="margin-top:14px;">
+          Lưu ý: bản mini này phục vụ quản lý lịch và nhắc việc, không thay thế đánh giá lâm sàng trước truyền.
+        </p>
+      </div>
+    </aside>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Danh sách lịch hoá trị</h2>
+        <div class="toolbar">
+          <input id="searchBox" placeholder="Tìm tên, mã BN, phác đồ..." />
+          <select id="statusFilter">
+            <option value="">Tất cả trạng thái</option>
+            <option value="planned">Dự kiến</option>
+            <option value="done">Đã truyền</option>
+            <option value="delayed">Trì hoãn</option>
+            <option value="cancelled">Huỷ</option>
+          </select>
+          <button class="btn-outline" onclick="window.print()">In lịch</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div id="alertBox"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ngày truyền</th>
+                <th>Bệnh nhân</th>
+                <th>Chẩn đoán</th>
+                <th>Phác đồ</th>
+                <th>Chu kỳ</th>
+                <th>Trạng thái</th>
+                <th>Xét nghiệm trước truyền</th>
+                <th>Ghi chú</th>
+                <th class="no-print">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+        <div id="emptyState" class="empty" style="display:none;">
+          Chưa có lịch nào. Thêm bệnh nhân ở khung bên trái để bắt đầu — chiếc lịch hoá trị đang chờ lên sóng.
+        </div>
+      </div>
+    </section>
+  </section>
+</main>
+
+<dialog id="editDialog">
+  <form method="dialog">
+    <div class="modal-head">
+      <h2>Chỉnh lịch chu kỳ</h2>
+      <button value="cancel" class="btn-outline">Đóng</button>
+    </div>
+  </form>
+  <div class="modal-body">
+    <form id="editForm">
+      <input type="hidden" id="editId" />
+      <div class="form-row">
+        <div>
+          <label>Ngày truyền</label>
+          <input id="editDate" type="date" required />
+        </div>
+        <div>
+          <label>Trạng thái</label>
+          <select id="editStatus">
+            <option value="planned">Dự kiến</option>
+            <option value="done">Đã truyền</option>
+            <option value="delayed">Trì hoãn</option>
+            <option value="cancelled">Huỷ</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Hb</label>
+          <input id="editHb" placeholder="VD: 11.2 g/dL" />
+        </div>
+        <div>
+          <label>ANC</label>
+          <input id="editAnc" placeholder="VD: 2.1 G/L" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div>
+          <label>Tiểu cầu</label>
+          <input id="editPlt" placeholder="VD: 180 G/L" />
+        </div>
+        <div>
+          <label>Creatinine / eGFR</label>
+          <input id="editCr" placeholder="VD: Cr 0.8 / eGFR 90" />
+        </div>
+      </div>
+      <div class="form-row single">
+        <div>
+          <label>Ghi chú chu kỳ</label>
+          <textarea id="editNote" placeholder="VD: trì hoãn 1 tuần do giảm BC, đã hẹn xét nghiệm lại..."></textarea>
+        </div>
+      </div>
+      <div class="button-row">
+        <button class="btn-primary" type="submit">Lưu thay đổi</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<script>
+  const STORAGE_KEY = "chemoTrackerMiniV1";
+  let schedules = [];
+
+  const $ = (id) => document.getElementById(id);
+
+  function uid() {
+    return crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+  }
+
+  function todayISO() {
+    const d = new Date();
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    return d.toISOString().slice(0, 10);
+  }
+
+  function addDays(dateStr, days) {
+    const d = new Date(dateStr + "T00:00:00");
+    d.setDate(d.getDate() + Number(days));
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    return d.toISOString().slice(0, 10);
+  }
+
+  function formatDate(dateStr) {
+    if (!dateStr) return "";
+    const [y, m, d] = dateStr.split("-");
+    return `${d}/${m}/${y}`;
+  }
+
+  function statusText(status) {
+    return {
+      planned: "Dự kiến",
+      done: "Đã truyền",
+      delayed: "Trì hoãn",
+      cancelled: "Huỷ"
+    }[status] || status;
+  }
+
+  function load() {
+    try {
+      schedules = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch {
+      schedules = [];
+    }
+  }
+
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(schedules));
+  }
+
+  function buildLabText(item) {
+    const labs = [];
+    if (item.hb) labs.push(`Hb: ${item.hb}`);
+    if (item.anc) labs.push(`ANC: ${item.anc}`);
+    if (item.plt) labs.push(`PLT: ${item.plt}`);
+    if (item.cr) labs.push(`Cr/eGFR: ${item.cr}`);
+    return labs.length ? labs.join("<br>") : '<span class="muted">Chưa nhập</span>';
+  }
+
+  function render() {
+    const q = $("searchBox").value.trim().toLowerCase();
+    const filter = $("statusFilter").value;
+    const today = todayISO();
+
+    const filtered = schedules
+      .filter(item => {
+        const text = [
+          item.patientCode, item.patientName, item.diagnosis,
+          item.regimen, item.doctor, item.note, item.generalNote
+        ].join(" ").toLowerCase();
+        return (!q || text.includes(q)) && (!filter || item.status === filter);
+      })
+      .sort((a, b) => a.date.localeCompare(b.date) || a.patientName.localeCompare(b.patientName));
+
+    const body = $("scheduleBody");
+    body.innerHTML = "";
+
+    filtered.forEach(item => {
+      const tr = document.createElement("tr");
+      const isOverdue = item.date < today && item.status === "planned";
+      const isToday = item.date === today && item.status === "planned";
+      const dateLabel = `${formatDate(item.date)} ${isToday ? "🔥" : ""} ${isOverdue ? "⚠️" : ""}`;
+
+      tr.innerHTML = `
+        <td class="nowrap"><strong>${dateLabel}</strong></td>
+        <td>
+          <strong>${escapeHtml(item.patientName)}</strong><br>
+          <span class="small">${escapeHtml(item.patientCode || "")} ${item.birthYear ? " · " + escapeHtml(String(item.birthYear)) : ""}</span>
+        </td>
+        <td>${escapeHtml(item.diagnosis || "")}</td>
+        <td>
+          <strong>${escapeHtml(item.regimen || "")}</strong><br>
+          <span class="small">${escapeHtml(item.doctor || "")}</span>
+        </td>
+        <td class="nowrap">C${item.cycle}/${item.totalCycles}</td>
+        <td><span class="status ${item.status}">${statusText(item.status)}</span></td>
+        <td>${buildLabText(item)}</td>
+        <td>${escapeHtml(item.note || item.generalNote || "")}</td>
+        <td class="no-print nowrap">
+          <button class="btn-success" onclick="quickDone('${item.id}')">Xong</button>
+          <button class="btn-outline" onclick="openEdit('${item.id}')">Sửa</button>
+          <button class="btn-danger" onclick="removeItem('${item.id}')">Xoá</button>
+        </td>
+      `;
+      body.appendChild(tr);
+    });
+
+    $("emptyState").style.display = filtered.length ? "none" : "block";
+    updateStats();
+    renderAlerts();
+  }
+
+  function updateStats() {
+    const today = todayISO();
+    $("statTotal").textContent = schedules.length;
+    $("statToday").textContent = schedules.filter(x => x.date === today && x.status === "planned").length;
+    $("statOverdue").textContent = schedules.filter(x => x.date < today && x.status === "planned").length;
+    $("statDone").textContent = schedules.filter(x => x.status === "done").length;
+  }
+
+  function renderAlerts() {
+    const today = todayISO();
+    const dueToday = schedules.filter(x => x.date === today && x.status === "planned");
+    const overdue = schedules.filter(x => x.date < today && x.status === "planned");
+    const upcoming = schedules.filter(x => x.date > today && x.status === "planned")
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .slice(0, 3);
+
+    let html = "";
+    if (overdue.length) {
+      html += `<div class="alert danger"><strong>${overdue.length} lịch quá hạn chưa hoàn tất.</strong> Nên kiểm tra lại trạng thái hoặc cập nhật lý do trì hoãn.</div>`;
+    }
+    if (dueToday.length) {
+      html += `<div class="alert warn"><strong>${dueToday.length} lịch đến hạn hôm nay.</strong> Cần rà soát xét nghiệm, khám trước truyền và xác nhận buồng truyền.</div>`;
+    }
+    if (!overdue.length && !dueToday.length && upcoming.length) {
+      html += `<div class="alert info"><strong>Lịch gần nhất:</strong> ${upcoming.map(x => `${escapeHtml(x.patientName)} C${x.cycle} ngày ${formatDate(x.date)}`).join("; ")}.</div>`;
+    }
+    $("alertBox").innerHTML = html;
+  }
+
+  function escapeHtml(value) {
+    return String(value || "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+
+  $("patientForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const patientCode = $("patientCode").value.trim();
+    const patientName = $("patientName").value.trim();
+    const birthYear = $("birthYear").value.trim();
+    const diagnosis = $("diagnosis").value.trim();
+    const regimen = $("regimen").value.trim();
+    const doctor = $("doctor").value.trim();
+    const unit = $("unit").value.trim();
+    const startDate = $("startDate").value;
+    const cycles = Number($("cycles").value);
+    const intervalDays = Number($("intervalDays").value);
+    const generalNote = $("generalNote").value.trim();
+
+    for (let i = 0; i < cycles; i++) {
+      schedules.push({
+        id: uid(),
+        patientCode,
+        patientName,
+        birthYear,
+        diagnosis,
+        regimen,
+        doctor,
+        unit,
+        date: addDays(startDate, i * intervalDays),
+        cycle: i + 1,
+        totalCycles: cycles,
+        intervalDays,
+        status: "planned",
+        hb: "",
+        anc: "",
+        plt: "",
+        cr: "",
+        note: "",
+        generalNote,
+        createdAt: new Date().toISOString()
+      });
+    }
+
+    save();
+    this.reset();
+    $("cycles").value = 6;
+    $("intervalDays").value = 21;
+    render();
+  });
+
+  $("resetForm").addEventListener("click", () => {
+    $("patientForm").reset();
+    $("cycles").value = 6;
+    $("intervalDays").value = 21;
+  });
+
+  function openEdit(id) {
+    const item = schedules.find(x => x.id === id);
+    if (!item) return;
+
+    $("editId").value = item.id;
+    $("editDate").value = item.date;
+    $("editStatus").value = item.status;
+    $("editHb").value = item.hb || "";
+    $("editAnc").value = item.anc || "";
+    $("editPlt").value = item.plt || "";
+    $("editCr").value = item.cr || "";
+    $("editNote").value = item.note || "";
+    $("editDialog").showModal();
+  }
+
+  $("editForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const id = $("editId").value;
+    const item = schedules.find(x => x.id === id);
+    if (!item) return;
+
+    item.date = $("editDate").value;
+    item.status = $("editStatus").value;
+    item.hb = $("editHb").value.trim();
+    item.anc = $("editAnc").value.trim();
+    item.plt = $("editPlt").value.trim();
+    item.cr = $("editCr").value.trim();
+    item.note = $("editNote").value.trim();
+    item.updatedAt = new Date().toISOString();
+
+    save();
+    $("editDialog").close();
+    render();
+  });
+
+  function quickDone(id) {
+    const item = schedules.find(x => x.id === id);
+    if (!item) return;
+    item.status = "done";
+    item.updatedAt = new Date().toISOString();
+    save();
+    render();
+  }
+
+  function removeItem(id) {
+    const item = schedules.find(x => x.id === id);
+    if (!item) return;
+    if (!confirm(`Xoá lịch ${item.patientName} C${item.cycle}?`)) return;
+    schedules = schedules.filter(x => x.id !== id);
+    save();
+    render();
+  }
+
+  $("clearAll").addEventListener("click", () => {
+    if (!schedules.length) return;
+    if (!confirm("Xoá toàn bộ dữ liệu lịch hoá trị trên trình duyệt này?")) return;
+    schedules = [];
+    save();
+    render();
+  });
+
+  $("searchBox").addEventListener("input", render);
+  $("statusFilter").addEventListener("change", render);
+
+  $("exportCsv").addEventListener("click", () => {
+    const headers = [
+      "Ngay truyen", "Ma BN", "Ho ten", "Nam sinh", "Chan doan", "Phac do",
+      "Bac si", "Don vi", "Chu ky", "Tong chu ky", "Trang thai",
+      "Hb", "ANC", "Tieu cau", "Creatinine/eGFR", "Ghi chu"
+    ];
+    const rows = schedules.map(x => [
+      x.date, x.patientCode, x.patientName, x.birthYear, x.diagnosis, x.regimen,
+      x.doctor, x.unit, x.cycle, x.totalCycles, statusText(x.status),
+      x.hb, x.anc, x.plt, x.cr, x.note || x.generalNote
+    ]);
+    downloadFile("lich_hoa_tri.csv", toCsv([headers, ...rows]), "text/csv;charset=utf-8;");
+  });
+
+  $("exportJson").addEventListener("click", () => {
+    downloadFile("sao_luu_lich_hoa_tri.json", JSON.stringify(schedules, null, 2), "application/json");
+  });
+
+  $("importJson").addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text);
+      if (!Array.isArray(data)) throw new Error("Invalid");
+      schedules = data;
+      save();
+      render();
+      alert("Đã nhập dữ liệu thành công.");
+    } catch {
+      alert("File JSON không hợp lệ.");
+    } finally {
+      e.target.value = "";
+    }
+  });
+
+  function toCsv(rows) {
+    return rows.map(row => row.map(cell => {
+      const value = String(cell ?? "");
+      return `"${value.replaceAll('"', '""')}"`;
+    }).join(",")).join("\n");
+  }
+
+  function downloadFile(filename, content, type) {
+    const blob = new Blob([content], { type });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // Demo data for first launch
+  function seedIfEmpty() {
+    if (localStorage.getItem(STORAGE_KEY)) return;
+    schedules = [
+      {
+        id: uid(), patientCode: "BN001", patientName: "Nguyễn Văn A", birthYear: "1968",
+        diagnosis: "Ung thư đại tràng", regimen: "FOLFOX", doctor: "BS phụ trách", unit: "Khoa Ung bướu",
+        date: todayISO(), cycle: 1, totalCycles: 6, intervalDays: 14, status: "planned",
+        hb: "", anc: "", plt: "", cr: "", note: "Khám và xét nghiệm trước truyền", generalNote: "", createdAt: new Date().toISOString()
+      },
+      {
+        id: uid(), patientCode: "BN002", patientName: "Trần Thị B", birthYear: "1975",
+        diagnosis: "Ung thư vú", regimen: "TC", doctor: "BS phụ trách", unit: "Khoa Ung bướu",
+        date: addDays(todayISO(), 3), cycle: 2, totalCycles: 4, intervalDays: 21, status: "planned",
+        hb: "11.8", anc: "2.4", plt: "210", cr: "0.7", note: "", generalNote: "", createdAt: new Date().toISOString()
+      }
+    ];
+    save();
+  }
+
+  seedIfEmpty();
+  load();
+  render();
+</script>
+</body>
+</html>
